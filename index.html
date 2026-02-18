@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Urban Brew Café - Premium Dining Experience</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <i class="fas fa-coffee"></i>
+                    <span>Urban Brew Café</span>
+                </div>
+                <div class="nav-menu">
+                    <button class="nav-btn" onclick="showSection('home')"><i class="fas fa-home"></i> Home</button>
+                    <button class="nav-btn" onclick="showSection('menu')"><i class="fas fa-utensils"></i> Menu</button>
+                    <button class="nav-btn" onclick="showSection('order')"><i class="fas fa-shopping-cart"></i> Order <span id="cartBadge" class="badge">0</span></button>
+                    <button class="nav-btn" onclick="showSection('contact')"><i class="fas fa-envelope"></i> Contact</button>
+                    <button class="nav-btn" onclick="toggleAuth()"><i class="fas fa-user"></i> <span id="authText">Login</span></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<!-- AUTH MODAL -->
+<div id="authModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeAuth()">&times;</span>
+        <h2>Welcome Back!</h2>
+        <div class="auth-tabs">
+            <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+            <button class="tab-btn" onclick="switchTab('register')">Register</button>
+        </div>
+        
+        <div id="loginTab" class="tab-content active">
+            <input type="email" id="loginEmail" placeholder="Email Address" class="input-field">
+            <input type="password" id="loginPassword" placeholder="Password" class="input-field">
+            <button class="btn-primary" onclick="loginUser()">Login</button>
+        </div>
+        
+        <div id="registerTab" class="tab-content">
+            <input type="text" id="regName" placeholder="Full Name" class="input-field">
+            <input type="email" id="regEmail" placeholder="Email Address" class="input-field">
+            <input type="password" id="regPassword" placeholder="Password" class="input-field">
+            <button class="btn-primary" onclick="registerUser()">Create Account</button>
+        </div>
+    </div>
+</div>
+
+<!-- HOME -->
+<section id="home" class="hero active">
+    <div class="hero-content">
+        <h1>Welcome to Urban Brew Café</h1>
+        <p>Savor the finest culinary experience with fresh ingredients and coffee</p>
+        <button class="hero-btn" onclick="showSection('menu')">
+            <i class="fas fa-arrow-right"></i> Explore Menu
+        </button>
+    </div>
+    <div class="hero-features">
+        <div class="feature-item">
+            <i class="fas fa-shipping-fast"></i>
+            <h3>Fast Delivery</h3>
+            <p>30-45 minutes</p>
+        </div>
+        <div class="feature-item">
+            <i class="fas fa-star"></i>
+            <h3>Premium Quality</h3>
+            <p>Fresh ingredients</p>
+        </div>
+        <div class="feature-item">
+            <i class="fas fa-lock"></i>
+            <h3>Secure Payment</h3>
+            <p>100% Safe</p>
+        </div>
+    </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+    <div class="container">
+        <h2>Our Specialty Menu</h2>
+        <p class="section-subtitle">Handpicked dishes crafted with passion</p>
+        
+        <div class="filter-btns">
+            <button class="filter-btn active" onclick="filterMenu('all')">All</button>
+            <button class="filter-btn" onclick="filterMenu('mains')">Mains</button>
+            <button class="filter-btn" onclick="filterMenu('pasta')">Pasta</button>
+            <button class="filter-btn" onclick="filterMenu('pizza')">Pizza</button>
+            <button class="filter-btn" onclick="filterMenu('salads')">Salads</button>
+        </div>
+        
+        <div class="menu-grid">
+            <div class="menu-card" data-category="mains">
+                <div class="card-img">
+                    <img src="images/food1.png" alt="Grilled Steak">
+                    <span class="badge-hot">Popular</span>
+                </div>
+                <div class="card-content">
+                    <h3>Grilled Steak</h3>
+                    <p class="description">Perfectly seasoned beef grilled to perfection</p>
+                    <div class="card-footer">
+                        <span class="price">₹450</span>
+                        <button class="btn-add" onclick="addToCart('Grilled Steak', 450)"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card" data-category="mains">
+                <div class="card-img">
+                    <img src="images/food2.png" alt="Premium Steak">
+                    <span class="badge-hot">Special</span>
+                </div>
+                <div class="card-content">
+                    <h3>Premium Steak</h3>
+                    <p class="description">Wagyu beef with exotic spices</p>
+                    <div class="card-footer">
+                        <span class="price">₹520</span>
+                        <button class="btn-add" onclick="addToCart('Premium Steak', 520)"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card" data-category="pasta">
+                <div class="card-img">
+                    <img src="images/food3.png" alt="Italian Pasta">
+                </div>
+                <div class="card-content">
+                    <h3>Italian Pasta</h3>
+                    <p class="description">Traditional pasta with creamy sauce</p>
+                    <div class="card-footer">
+                        <span class="price">₹300</span>
+                        <button class="btn-add" onclick="addToCart('Italian Pasta', 300)"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card" data-category="salads">
+                <div class="card-img">
+                    <img src="images/food4.png" alt="Salmon Salad">
+                </div>
+                <div class="card-content">
+                    <h3>Salmon Salad</h3>
+                    <p class="description">Fresh salmon with organic greens</p>
+                    <div class="card-footer">
+                        <span class="price">₹380</span>
+                        <button class="btn-add" onclick="addToCart('Salmon Salad', 380)"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card" data-category="pizza">
+                <div class="card-img">
+                    <img src="images/vegg pizza.jpg" alt="Veg Pizza">
+                </div>
+                <div class="card-content">
+                    <h3>Veg Pizza</h3>
+                    <p class="description">Loaded with fresh vegetables</p>
+                    <div class="card-footer">
+                        <span class="price">₹350</span>
+                        <button class="btn-add" onclick="addToCart('Veg Pizza', 350)"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SHOPPING CART -->
+<section id="order">
+    <div class="container">
+        <h2>Your Shopping Cart</h2>
+        <div class="cart-wrapper">
+            <div class="cart-items">
+                <div id="cartList"></div>
+            </div>
+            <div class="cart-summary">
+                <h3>Order Summary</h3>
+                <div class="summary-item">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">₹0</span>
+                </div>
+                <div class="summary-item">
+                    <span>Delivery:</span>
+                    <span id="delivery">₹50</span>
+                </div>
+                <div class="summary-item total">
+                    <span>Total:</span>
+                    <span id="total">₹50</span>
+                </div>
+                <button class="btn-checkout" onclick="checkout()">Proceed to Checkout</button>
+                <button class="btn-secondary" onclick="showSection('menu')">Continue Shopping</button>
+                <p id="orderMsg" class="message"></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <div class="container">
+        <h2>Get in Touch</h2>
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h3>Address</h3>
+                        <p>123 Brew Street, Coffee City, CA 94025</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <h3>Phone</h3>
+                        <p>+1 (555) 123-4567</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h3>Email</h3>
+                        <p>hello@urbanbrew.com</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <h3>Hours</h3>
+                        <p>Mon-Sun: 10:00 AM - 10:00 PM</p>
+                    </div>
+                </div>
+            </div>
+            <form class="contact-form" onsubmit="sendMessage(event)">
+                <input type="text" placeholder="Your Name" required class="input-field">
+                <input type="email" placeholder="Your Email" required class="input-field">
+                <textarea placeholder="Your Message" rows="5" required class="input-field"></textarea>
+                <button type="submit" class="btn-primary">Send Message</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Urban Brew Café</h4>
+                <p>Crafting memorable dining experiences since 2026</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#" onclick="showSection('menu')">Menu</a></li>
+                    <li><a href="#" onclick="showSection('contact')">Contact</a></li>
+                    <li><a href="#">Privacy</a></li>
+                    <li><a href="#">Terms</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Urban Brew Café. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
